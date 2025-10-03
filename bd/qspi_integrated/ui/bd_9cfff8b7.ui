@@ -1,0 +1,54 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.533069",
+   "Default View_TopLeft":"-557,-413",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
+#  -string -flagsOSRD
+preplace port port-id_QIO3_0 -pg 1 -lvl 6 -x 1530 -y 160 -defaultsOSRD
+preplace port port-id_cs_0 -pg 1 -lvl 6 -x 1530 -y 80 -defaultsOSRD
+preplace port port-id_QIO0_0 -pg 1 -lvl 6 -x 1530 -y 100 -defaultsOSRD
+preplace port port-id_QIO1_0 -pg 1 -lvl 6 -x 1530 -y 120 -defaultsOSRD
+preplace port port-id_QIO2_0 -pg 1 -lvl 6 -x 1530 -y 370 -defaultsOSRD
+preplace port port-id_s_axi_aclk_0 -pg 1 -lvl 0 -x 0 -y 340 -defaultsOSRD
+preplace port port-id_s_axi_aresetn_0 -pg 1 -lvl 0 -x 0 -y 420 -defaultsOSRD
+preplace port port-id_sclk_0 -pg 1 -lvl 6 -x 1530 -y 60 -defaultsOSRD
+preplace inst CPU_AXI_0 -pg 1 -lvl 1 -x 160 -y 410 -defaultsOSRD
+preplace inst qspi_top_0 -pg 1 -lvl 3 -x 880 -y 110 -defaultsOSRD
+preplace inst ilslice_0 -pg 1 -lvl 4 -x 1180 -y 220 -defaultsOSRD
+preplace inst axi_crossbar_0 -pg 1 -lvl 2 -x 490 -y 420 -defaultsOSRD
+preplace inst instr_mem -pg 1 -lvl 5 -x 1400 -y 270 -defaultsOSRD
+preplace inst ilslice_1 -pg 1 -lvl 4 -x 1180 -y 410 -defaultsOSRD
+preplace inst instr_ctrl -pg 1 -lvl 2 -x 490 -y 240 -defaultsOSRD
+preplace inst axi_bram_ctrl_0 -pg 1 -lvl 3 -x 880 -y 430 -defaultsOSRD
+preplace inst blk_mem_gen_0 -pg 1 -lvl 5 -x 1400 -y 470 -defaultsOSRD
+preplace netloc Net 1 3 3 NJ 160 NJ 160 NJ
+preplace netloc Net1 1 3 3 NJ 100 NJ 100 NJ
+preplace netloc Net2 1 3 3 NJ 120 NJ 120 NJ
+preplace netloc Net3 1 3 3 1070J 320 1290J 370 NJ
+preplace netloc axi_bram_ctrl_0_bram_addr_a 1 3 1 NJ 410
+preplace netloc axi_bram_ctrl_0_bram_clk_a 1 3 2 1070J 470 N
+preplace netloc axi_bram_ctrl_0_bram_en_a 1 3 2 1050J 510 N
+preplace netloc blk_mem_gen_0_douta 1 3 2 1060J 490 N
+preplace netloc ilslice_0_Dout 1 4 1 1290J 220n
+preplace netloc ilslice_1_Dout 1 4 1 1290 410n
+preplace netloc instr_ctrl_bram_addr_a 1 2 2 N 220 NJ
+preplace netloc instr_ctrl_bram_clk_a 1 2 3 710 280 NJ 280 1290J
+preplace netloc instr_ctrl_bram_en_a 1 2 3 660 310 NJ 310 NJ
+preplace netloc instr_mem_douta 1 2 3 680 290 NJ 290 NJ
+preplace netloc qspi_top_0_cs 1 3 3 NJ 80 NJ 80 NJ
+preplace netloc qspi_top_0_sclk 1 3 3 NJ 60 NJ 60 NJ
+preplace netloc s_axi_aclk_0_1 1 0 3 20 340 310 340 690
+preplace netloc s_axi_aresetn_0_1 1 0 3 20 480 320 500 700
+preplace netloc CPU_AXI_0_S_AXI_data 1 1 1 N 400
+preplace netloc CPU_AXI_0_S_AXI_instr 1 1 1 300 220n
+preplace netloc axi_crossbar_0_M00_AXI 1 2 1 N 410
+preplace netloc axi_crossbar_0_M01_AXI 1 2 1 670 90n
+levelinfo -pg 1 0 160 490 880 1180 1400 1530
+pagesize -pg 1 -db -bbox -sgen -170 0 1640 570
+"
+}
+{
+   "da_bram_cntlr_cnt":"1",
+   "da_clkrst_cnt":"3"
+}

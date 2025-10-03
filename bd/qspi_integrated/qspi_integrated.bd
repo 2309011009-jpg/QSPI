@@ -1,0 +1,517 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0xA28894AA8E2F5B19",
+      "device": "xc7a35tcpg236-3",
+      "name": "qspi_integrated",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2025.1",
+      "validated": "true"
+    },
+    "design_tree": {
+      "CPU_AXI_0": "",
+      "qspi_top_0": "",
+      "ilslice_0": "",
+      "axi_crossbar_0": "",
+      "instr_mem": "",
+      "ilslice_1": "",
+      "instr_ctrl": "",
+      "axi_bram_ctrl_0": "",
+      "blk_mem_gen_0": ""
+    },
+    "ports": {
+      "QIO3_0": {
+        "direction": "IO"
+      },
+      "cs_0": {
+        "direction": "O"
+      },
+      "QIO0_0": {
+        "direction": "IO"
+      },
+      "QIO1_0": {
+        "direction": "IO"
+      },
+      "QIO2_0": {
+        "direction": "IO"
+      },
+      "s_axi_aclk_0": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "ASSOCIATED_RESET": {
+            "value": "s_axi_aresetn_0",
+            "value_src": "default"
+          },
+          "CLK_DOMAIN": {
+            "value": "qspi_integrated_s_axi_aclk_0",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "s_axi_aresetn_0": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        }
+      },
+      "sclk_0": {
+        "direction": "O"
+      }
+    },
+    "components": {
+      "CPU_AXI_0": {
+        "vlnv": "localdomain:user:CPU_AXI:1.0",
+        "ip_revision": "2",
+        "xci_name": "qspi_integrated_CPU_AXI_0_0",
+        "xci_path": "ip/qspi_integrated_CPU_AXI_0_0/qspi_integrated_CPU_AXI_0_0.xci",
+        "inst_hier_path": "CPU_AXI_0",
+        "has_run_ip_tcl": "true",
+        "interface_ports": {
+          "S_AXI_data": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "END_POINT",
+                "value_src": "auto"
+              }
+            },
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "mode": "Master",
+            "address_space_ref": "S_AXI_data",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          },
+          "S_AXI_instr": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "END_POINT",
+                "value_src": "auto"
+              }
+            },
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "mode": "Master",
+            "address_space_ref": "S_AXI_instr",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "S_AXI_data": {
+              "range": "4G",
+              "width": "32"
+            },
+            "S_AXI_instr": {
+              "range": "4G",
+              "width": "32"
+            }
+          }
+        }
+      },
+      "qspi_top_0": {
+        "vlnv": "localdomain:user:qspi_top:1.0",
+        "ip_revision": "2",
+        "xci_name": "qspi_integrated_qspi_top_0_0",
+        "xci_path": "ip/qspi_integrated_qspi_top_0_0/qspi_integrated_qspi_top_0_0.xci",
+        "inst_hier_path": "qspi_top_0",
+        "has_run_ip_tcl": "true",
+        "interface_ports": {
+          "s_axi": {
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "mode": "Slave",
+            "memory_map_ref": "s_axi"
+          }
+        }
+      },
+      "ilslice_0": {
+        "vlnv": "xilinx.com:inline_hdl:ilslice:1.0",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "12"
+          },
+          "DIN_TO": {
+            "value": "2"
+          },
+          "DIN_WIDTH": {
+            "value": "13"
+          }
+        }
+      },
+      "axi_crossbar_0": {
+        "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
+        "ip_revision": "37",
+        "xci_name": "qspi_integrated_axi_crossbar_0_0",
+        "xci_path": "ip/qspi_integrated_axi_crossbar_0_0/qspi_integrated_axi_crossbar_0_0.xci",
+        "inst_hier_path": "axi_crossbar_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "PROTOCOL": {
+            "value": "AXI4LITE"
+          }
+        },
+        "interface_ports": {
+          "S00_AXI": {
+            "bd_attributes": {
+              "BRIDGES": {
+                "value": "M00_AXI:M01_AXI",
+                "value_src": "auto"
+              },
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            },
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "mode": "Slave",
+            "bridges": [
+              "M00_AXI",
+              "M01_AXI"
+            ]
+          },
+          "M00_AXI": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
+          "M01_AXI": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          }
+        }
+      },
+      "instr_mem": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "11",
+        "xci_name": "qspi_integrated_blk_mem_gen_0_1",
+        "xci_path": "ip/qspi_integrated_blk_mem_gen_0_1/qspi_integrated_blk_mem_gen_0_1.xci",
+        "inst_hier_path": "instr_mem",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "Coe_File": {
+            "value": "../../../../asm/qspi_instr.coe"
+          },
+          "Fill_Remaining_Memory_Locations": {
+            "value": "true"
+          },
+          "Load_Init_File": {
+            "value": "true"
+          },
+          "Memory_Type": {
+            "value": "Single_Port_ROM"
+          },
+          "Remaining_Memory_Locations": {
+            "value": "00000013"
+          },
+          "Write_Depth_A": {
+            "value": "2048"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      },
+      "ilslice_1": {
+        "vlnv": "xilinx.com:inline_hdl:ilslice:1.0",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "12"
+          },
+          "DIN_TO": {
+            "value": "2"
+          },
+          "DIN_WIDTH": {
+            "value": "13"
+          }
+        }
+      },
+      "instr_ctrl": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "ip_revision": "13",
+        "xci_name": "qspi_integrated_axi_bram_ctrl_0_2",
+        "xci_path": "ip/qspi_integrated_axi_bram_ctrl_0_2/qspi_integrated_axi_bram_ctrl_0_2.xci",
+        "inst_hier_path": "instr_ctrl",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "PROTOCOL": {
+            "value": "AXI4LITE"
+          },
+          "SINGLE_PORT_BRAM": {
+            "value": "1"
+          }
+        },
+        "interface_ports": {
+          "S_AXI": {
+            "bd_attributes": {
+              "FUNCTION": {
+                "value": "BRAM_CTRL",
+                "value_src": "default"
+              }
+            }
+          }
+        }
+      },
+      "axi_bram_ctrl_0": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "ip_revision": "13",
+        "xci_name": "qspi_integrated_axi_bram_ctrl_0_3",
+        "xci_path": "ip/qspi_integrated_axi_bram_ctrl_0_3/qspi_integrated_axi_bram_ctrl_0_3.xci",
+        "inst_hier_path": "axi_bram_ctrl_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "PROTOCOL": {
+            "value": "AXI4LITE"
+          },
+          "SINGLE_PORT_BRAM": {
+            "value": "1"
+          }
+        },
+        "interface_ports": {
+          "S_AXI": {
+            "bd_attributes": {
+              "FUNCTION": {
+                "value": "BRAM_CTRL",
+                "value_src": "default"
+              }
+            }
+          }
+        }
+      },
+      "blk_mem_gen_0": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "11",
+        "xci_name": "qspi_integrated_blk_mem_gen_0_2",
+        "xci_path": "ip/qspi_integrated_blk_mem_gen_0_2/qspi_integrated_blk_mem_gen_0_2.xci",
+        "inst_hier_path": "blk_mem_gen_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "Coe_File": {
+            "value": "../../../../asm/qspi_data.coe"
+          },
+          "Load_Init_File": {
+            "value": "true"
+          },
+          "Memory_Type": {
+            "value": "Single_Port_ROM"
+          },
+          "Write_Depth_A": {
+            "value": "2048"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      }
+    },
+    "interface_nets": {
+      "CPU_AXI_0_S_AXI_data": {
+        "interface_ports": [
+          "CPU_AXI_0/S_AXI_data",
+          "axi_crossbar_0/S00_AXI"
+        ]
+      },
+      "CPU_AXI_0_S_AXI_instr": {
+        "interface_ports": [
+          "instr_ctrl/S_AXI",
+          "CPU_AXI_0/S_AXI_instr"
+        ]
+      },
+      "axi_crossbar_0_M00_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M00_AXI",
+          "axi_bram_ctrl_0/S_AXI"
+        ]
+      },
+      "axi_crossbar_0_M01_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M01_AXI",
+          "qspi_top_0/s_axi"
+        ]
+      }
+    },
+    "nets": {
+      "Net": {
+        "ports": [
+          "QIO3_0",
+          "qspi_top_0/QIO3"
+        ]
+      },
+      "Net1": {
+        "ports": [
+          "QIO0_0",
+          "qspi_top_0/QIO0"
+        ]
+      },
+      "Net2": {
+        "ports": [
+          "QIO1_0",
+          "qspi_top_0/QIO1"
+        ]
+      },
+      "Net3": {
+        "ports": [
+          "QIO2_0",
+          "qspi_top_0/QIO2"
+        ]
+      },
+      "axi_bram_ctrl_0_bram_addr_a": {
+        "ports": [
+          "axi_bram_ctrl_0/bram_addr_a",
+          "ilslice_1/Din"
+        ]
+      },
+      "axi_bram_ctrl_0_bram_clk_a": {
+        "ports": [
+          "axi_bram_ctrl_0/bram_clk_a",
+          "blk_mem_gen_0/clka"
+        ]
+      },
+      "axi_bram_ctrl_0_bram_en_a": {
+        "ports": [
+          "axi_bram_ctrl_0/bram_en_a",
+          "blk_mem_gen_0/ena"
+        ]
+      },
+      "blk_mem_gen_0_douta": {
+        "ports": [
+          "blk_mem_gen_0/douta",
+          "axi_bram_ctrl_0/bram_rddata_a"
+        ]
+      },
+      "ilslice_0_Dout": {
+        "ports": [
+          "ilslice_0/Dout",
+          "instr_mem/addra"
+        ]
+      },
+      "ilslice_1_Dout": {
+        "ports": [
+          "ilslice_1/Dout",
+          "blk_mem_gen_0/addra"
+        ]
+      },
+      "instr_ctrl_bram_addr_a": {
+        "ports": [
+          "instr_ctrl/bram_addr_a",
+          "ilslice_0/Din"
+        ]
+      },
+      "instr_ctrl_bram_clk_a": {
+        "ports": [
+          "instr_ctrl/bram_clk_a",
+          "instr_mem/clka"
+        ]
+      },
+      "instr_ctrl_bram_en_a": {
+        "ports": [
+          "instr_ctrl/bram_en_a",
+          "instr_mem/ena"
+        ]
+      },
+      "instr_mem_douta": {
+        "ports": [
+          "instr_mem/douta",
+          "instr_ctrl/bram_rddata_a"
+        ]
+      },
+      "qspi_top_0_cs": {
+        "ports": [
+          "qspi_top_0/cs",
+          "cs_0"
+        ]
+      },
+      "qspi_top_0_sclk": {
+        "ports": [
+          "qspi_top_0/sclk",
+          "sclk_0"
+        ]
+      },
+      "s_axi_aclk_0_1": {
+        "ports": [
+          "s_axi_aclk_0",
+          "qspi_top_0/s_axi_aclk",
+          "axi_crossbar_0/aclk",
+          "CPU_AXI_0/S_AXI_ACLK",
+          "instr_ctrl/s_axi_aclk",
+          "axi_bram_ctrl_0/s_axi_aclk"
+        ]
+      },
+      "s_axi_aresetn_0_1": {
+        "ports": [
+          "s_axi_aresetn_0",
+          "qspi_top_0/s_axi_aresetn",
+          "axi_crossbar_0/aresetn",
+          "CPU_AXI_0/S_AXI_ARESETN",
+          "instr_ctrl/s_axi_aresetn",
+          "axi_bram_ctrl_0/s_axi_aresetn"
+        ]
+      }
+    },
+    "addressing": {
+      "/CPU_AXI_0": {
+        "address_spaces": {
+          "S_AXI_data": {
+            "segments": {
+              "SEG_axi_bram_ctrl_0_Mem0": {
+                "address_block": "/axi_bram_ctrl_0/S_AXI/Mem0",
+                "offset": "0x10010000",
+                "range": "8K"
+              },
+              "SEG_qspi_top_0_reg0": {
+                "address_block": "/qspi_top_0/s_axi/reg0",
+                "offset": "0x10000000",
+                "range": "4K"
+              }
+            }
+          },
+          "S_AXI_instr": {
+            "segments": {
+              "SEG_instr_ctrl_Mem0": {
+                "address_block": "/instr_ctrl/S_AXI/Mem0",
+                "offset": "0x00000000",
+                "range": "8K"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
